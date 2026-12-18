@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAKOTOHARIMALALA Fanirisoa Larissa — Développeuse Web & Mobile</title>
+
+    <!-- Google Fonts : Plus Jakarta Sans (titres géométriques), Inter (corps) & JetBrains Mono (badges) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* Palette de la maquette : crème, bleu nuit, indigo, jaune, corail, vert */
+                        paper: '#FAFAF8',       /* fond de page crème */
+                        ink: '#11172A',         /* texte principal, bordures, boutons foncés (bleu nuit) */
+                        inkMuted: '#646A7B',    /* texte secondaire (gris bleuté) */
+                        accent: '#FCCC48',      /* jaune : pilules, badges, boutons du carrousel */
+                        accentSoft: '#DFE5FF',  /* lavande claire : "Voir la stack", cadres doux */
+                        primary: '#6366F1',     /* indigo : bouton "Me contacter" */
+                        coral: '#FC7854',       /* corail : étiquette du nom */
+                        sun: '#F2A516',         /* ambre : languette "Web & Mobile" */
+                        sunset: '#F7964F',      /* orange : bouton play, flèches */
+                        mint: '#3CC96C',        /* vert : pastille ronde */
+                        mintSoft: '#9CEDB3',    /* vert clair : avatar S */
+                        peach: '#FDD4C9',       /* pêche : avatar ST */
+                        surface: '#FFFFFF',     /* cartes */
+                        sand: '#F4F3EE',        /* beige secondaire */
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAF8;
+            color: #11172A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #FCCC48;
+            color: #11172A;
+        }
+
+        /* Bordures néo-brutalistes douces (1.5px nettes) */
+        .neo-border {
+            border: 1.5px solid #11172A;
+        }
+
+        .neo-card {
+            border: 1.5px solid #11172A;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .neo-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 4px 4px 0px #11172A;
+        }
+
+        .neo-pill-btn {
+            border: 1.5px solid #11172A;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .neo-pill-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0px #11172A;
+        }
+
+        .neo-pill-btn:active {
+            transform: translate(0px, 0px);
+            box-shadow: none;
+        }
+
+        /* Animation rotation lente pour le badge circulaire "collaborons ensemble" */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spinSlow 16s linear infinite;
+            transform-origin: 50% 50%;
+        }
+
+        /* Grille géométrique aux intersections étoilées (comme sur la maquette) */
+        .geo-grid-pattern {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(17, 23, 42, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 23, 42, 0.18) 1px, transparent 1px);
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAF8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #11172A;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink antialiased relative">
+
+    <!-- Toast de notification (remplace alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-accent neo-border text-ink text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-[4px_4px_0px_#11172A]">
+        <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+        <span id="toast-message">Action effectuée</span>
+    </div>
+
+    <!-- =====================================================================
+         1. NAVBAR (Fidèle à la maquette : Logo + Liens centrés + 2 Pilules)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ink/10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
+            <!-- Logo minimaliste avec point noir -->
+            <a href="#accueil" class="flex items-center gap-2 font-display font-extrabold text-xl tracking-tight text-ink group">
+                <span>Portfolio</span>
+            </a>
+
+            <!-- Liens de navigation centrés -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold tracking-wider uppercase text-ink/80">
+                <a href="#apropos" class="hover:text-ink transition-colors">À propos</a>
+                <a href="#competences" class="hover:text-ink transition-colors">Compétences</a>
+                <a href="#projets" class="hover:text-ink transition-colors">Projets</a>
+                <a href="#parcours" class="hover:text-ink transition-colors">ISPM</a>
+            </nav>
+
+            <!-- Deux boutons pilules à droite (Indigo + Bleu nuit plein) -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="#contact" class="neo-pill-btn bg-primary text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full">
+                    Me contacter
+                </a>
+                <a href="#projets" class="neo-pill-btn bg-ink text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full">
+                    Mes projets
+                </a>
+            </div>
+
+            <!-- Bouton Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="lg:hidden p-2.5 rounded-full neo-border bg-accent text-ink">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-ink/15 px-6 py-5 space-y-3 text-sm font-semibold">
+            <a href="#apropos" class="block py-1.5 hover:text-inkMuted">À propos</a>
+            <a href="#competences" class="block py-1.5 hover:text-inkMuted">Compétences</a>
+            <a href="#projets" class="block py-1.5 hover:text-inkMuted">Projets (Soatoavina, Extensia, ST Immobilier)</a>
+            <a href="#parcours" class="block py-1.5 hover:text-inkMuted">Formation ISPM</a>
+            <div class="pt-3 flex flex-wrap gap-3">
+                <a href="#contact" class="neo-pill-btn bg-primary text-white text-xs font-bold uppercase px-5 py-2.5 rounded-full">Me contacter</a>
+                <a href="#projets" class="neo-pill-btn bg-ink text-white text-xs font-bold uppercase px-5 py-2.5 rounded-full">Mes projets</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. SECTION HERO (Reproduction fidèle de la composition éditoriale)
+         ===================================================================== -->
+    <section id="accueil" class="relative pt-10 pb-20 sm:pt-14 sm:pb-28 px-5 sm:px-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+            <!-- COLONNE GAUCHE : Titre avec formes colorées connectées + CTA + Technologies -->
+            <div class="lg:col-span-6 space-y-7 z-10">
+
+                <!-- TITRE HERO AVEC PONT ORGANIQUE CONNECTÉ (fidèle à l'image) -->
+                <div class="relative select-none">
+                    <h1 class="font-display font-extrabold text-[2.45rem] sm:text-5xl xl:text-[3.45rem] leading-[1.18] tracking-tight text-ink">
+                        <span class="block mb-2">RAKOTOHARIMALALA</span>
+
+                        <!-- Ligne 2 : Pilule jaune (bord ambre) + texte -->
+                        <span class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+                            <span class="relative inline-block px-5 py-1 rounded-full bg-accent neo-border z-10" style="border-color:#F2A516">
+                                Fanirisoa
+                                <!-- Pont organique SVG reliant la pilule du haut à celle du bas -->
+                                <svg class="hidden sm:block absolute -bottom-[22px] -right-[26px] w-14 h-9 pointer-events-none z-0" viewBox="0 0 56 36" fill="none">
+                                    <path d="M4 2 C22 2, 26 34, 52 34 L52 14 C34 14, 30 0, 4 0 Z" fill="#FCCC48"/>
+                                    <path d="M12 2 C26 4, 28 24, 48 28" stroke="#F2A516" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M4 14 C18 16, 22 32, 42 34" stroke="#F2A516" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span>Larissa</span>
+                        </span>
+                    </h1>
+                </div>
+
+                <!-- Description professionnelle -->
+                <p class="text-inkMuted text-sm sm:text-base leading-relaxed max-w-lg">
+                    Développeuse Web &amp; Mobile formée à l'<strong class="text-ink font-semibold">Institut Supérieur Polytechnique de Madagascar (ISPM)</strong>. Je maîtrise l'ensemble du cycle de création : de l'interface <span class="text-ink font-medium">React, React Native </span> jusqu'au back-end <span class="text-ink font-medium">Node.js, CodeIgniter, MySQL &amp; MongoDB</span>.
+                </p>
+
+                <!-- Boutons CTA : Pilule bleu nuit + Pilule blanche CV -->
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <a href="#contact" class="neo-pill-btn bg-ink text-white font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full inline-flex items-center gap-2.5">
+                        <span>Collaborons ensemble</span>
+                    </a>
+
+                    <!-- Bouton de téléchargement du CV -->
+                    <a href="cv.pdf" download="CV_Larissa_Rakotoharimalala.pdf" class="neo-pill-btn bg-white text-ink px-5 py-2.5 rounded-full inline-flex flex-col items-center justify-center leading-tight">
+                        <span class="font-display font-extrabold text-xs sm:text-sm">Télécharger mon CV</span>
+                    </a>
+                </div>
+
+                <!-- Rangée de technologies signatures (une couleur par techno, comme sur la maquette) -->
+                <div class="pt-6 border-t border-ink/10 flex flex-wrap items-center gap-x-7 gap-y-3">
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight flex items-center gap-1.5 text-[#3AA8BF]">
+                        <span class="w-2 h-2 rounded-full bg-[#3AA8BF]"></span>React
+                    </span>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-[#9B6FD3]">
+                        React Native
+                    </span>
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#3FA866]">
+                        Node.js
+                    </span>
+                </div>
+            </div>
+
+            <!-- COLONNE DROITE : Composition Géométrique & Portrait (Fidèle à la maquette) -->
+            <div class="lg:col-span-6 relative flex items-center justify-center pt-6 pb-10 sm:py-8">
+                
+                <!-- Grille géométrique arrière-plan haut droite -->
+                <div class="hidden sm:block absolute -top-4 right-2 w-44 h-44 geo-grid-pattern pointer-events-none opacity-80"></div>
+                <!-- Grille géométrique arrière-plan bas gauche -->
+                <div class="hidden sm:block absolute bottom-2 left-2 w-44 h-44 geo-grid-pattern pointer-events-none opacity-80"></div>
+
+                <!-- Conteneur central de la composition -->
+                <div class="relative w-full max-w-[430px] mx-auto">
+
+                    <!-- 1. BADGE CIRCULAIRE ROTATIF EN HAUT À GAUCHE ("collaborons ensemble •") -->
+                    <a href="#contact" aria-label="Collaborons ensemble" class="group absolute -top-9 -left-4 sm:-left-9 z-30 w-24 h-24 rounded-full flex items-center justify-center">
+                        <!-- Texte circulaire SVG en rotation lente -->
+                        <svg class="w-24 h-24 spin-slow" viewBox="0 0 100 100">
+                            <defs>
+                                <path id="circleTextPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+                            </defs>
+                            <text fill="#11172A" font-size="9.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.6">
+                                <textPath href="#circleTextPath" startOffset="0%">collaborons ensemble •</textPath>
+                            </text>
+                        </svg>
+                        <!-- Pastille centrale verte avec flèche diagonale -->
+                        <span class="absolute w-11 h-11 rounded-full bg-mint neo-border flex items-center justify-center font-bold text-base text-ink group-hover:scale-110 transition-transform">
+                            ↗
+                        </span>
+                    </a>
+
+                    <!-- 2. ÉTIQUETTE ANGULAIRE EN HAUT À DROITE ("Fanirisoa Larissa" + languette "Web & Mobile") -->
+                    <div class="absolute -top-4 -right-2 sm:-right-7 z-30 flex items-start pointer-events-none">
+                        <!-- Pilule horizontale nom (corail) -->
+                        <div class="bg-coral neo-border px-4 py-1.5 rounded-full font-display font-bold text-xs text-ink shadow-[2px_2px_0px_#11172A]">
+                            Fanirisoa Larissa
+                        </div>
+                        <!-- Languette verticale rôle (ambre) -->
+                        <div class="bg-sun neo-border -ml-2 mt-4 px-2 py-3 rounded-full font-mono font-bold text-[10px] text-ink shadow-[2px_2px_0px_#11172A]" style="writing-mode: vertical-rl;">
+                            Web &amp; Mobile
+                        </div>
+                    </div>
+
+                    <!-- 3. GRAND CADRE LAVANDE CLAIR (#DFE5FF) AVEC PORTRAIT -->
+                    <div class="relative group w-full aspect-[4/4.1] rounded-[36px] bg-accentSoft neo-border overflow-hidden shadow-[6px_6px_0px_#11172A] flex flex-col justify-end">
+                        <!-- Trois petits cercles décoratifs en haut à droite du cadre (comme sur la maquette) -->
+                        <div class="absolute top-5 right-6 flex items-center gap-1.5 z-20">
+                            <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+                            <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+                            <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+                        </div>
+
+                        <!-- Portrait de Larissa -->
+                        <div id="hero-default-portrait" class="w-full h-full relative z-10">
+                            <img src="image/logo/portfolio_image.png" alt="Portrait de RAKOTOHARIMALALA Fanirisoa Larissa" class="w-full h-full object-cover object-top" />
+                        </div>
+                    </div>
+
+                    <!-- 4. BARRE INFÉRIEURE GAUCHE : 3 Avatars Projets + Pilule "Voir les projets" avec bouton Play -->
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 z-30 flex flex-wrap items-center gap-3">
+                        <!-- Groupe de 3 pastilles projets -->
+                        <div class="flex -space-x-2.5">
+                            <button type="button" onclick="openProjectModal('soatoavina')" title="Soatoavina (React Native)" class="w-10 h-10 rounded-full bg-mintSoft neo-border flex items-center justify-center font-display font-extrabold text-xs text-ink hover:scale-110 transition-transform">
+                                S
+                            </button>
+                            <button type="button" onclick="openProjectModal('extensia')" title="Extensia (React)" class="w-10 h-10 rounded-full bg-accentSoft neo-border flex items-center justify-center font-display font-extrabold text-xs text-ink hover:scale-110 transition-transform">
+                                E
+                            </button>
+                            <button type="button" onclick="openProjectModal('stimmobilier')" title="ST Immobilier (React)" class="w-10 h-10 rounded-full bg-peach neo-border flex items-center justify-center font-display font-extrabold text-xs text-ink hover:scale-110 transition-transform">
+                                ST
+                            </button>
+                        </div>
+
+                        <!-- Pilule interactive "Explorer mes projets" + rond play orange -->
+                        <a href="#projets" class="neo-pill-btn bg-white pl-4 pr-1.5 py-1.5 rounded-full inline-flex items-center gap-3 text-xs font-semibold text-ink">
+                            <span>Voir mes 3 projets</span>
+                            <span class="w-8 h-8 rounded-full bg-sunset neo-border flex items-center justify-center text-[10px]">
+                                ▶
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- 5. CARTE FLOTTANTE EN BAS À DROITE (Fidèle à la carte statistique de l'image) -->
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-10 sm:-right-8 z-30 bg-white neo-border rounded-2xl p-4 w-full sm:w-52 shadow-[4px_4px_0px_#11172A]">
+                        <p class="font-display font-bold text-xs leading-snug text-ink mb-2.5">
+                            Applications Web &amp; Mobiles sur mesure
+                        </p>
+                        <div class="space-y-1 text-[11px] font-mono text-inkMuted mb-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
+                                <span>Full-Stack JS &amp; PHP</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-ink font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                <span>+9 langages &amp; outils</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <a href="#competences" class="flex-1 bg-accentSoft hover:bg-white neo-border rounded-full py-1 px-3 text-center text-[11px] font-semibold text-ink transition-colors">
+                                Voir la stack
+                            </a>
+                            <a href="#competences" aria-label="Détails compétences" class="w-7 h-7 rounded-full bg-accentSoft neo-border flex items-center justify-center text-[10px] font-bold text-ink">
+                                •••
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECTION À PROPOS & FORMATION (ISPM Madagascar)
+         ===================================================================== -->
+    <section id="apropos" class="py-20 sm:py-24 px-5 sm:px-10 border-t border-ink/10 bg-accentSoft/40">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Colonne gauche : Titre éditorial avec surlignage jaune -->
+            <div class="lg:col-span-5 space-y-5">
+                <span class="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1 rounded-full bg-white neo-border">
+                    01 / À propos de moi
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-ink">
+                    Développeuse passionnée par le <span class="px-3 py-0.5 rounded-full bg-accent neo-border inline-block">code propre</span> et l'impact réel.
+                </h2>
+                <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+                    Je suis <strong class="text-ink">RAKOTOHARIMALALA Fanirisoa Larissa</strong>, développeuse web et mobile basée à Madagascar. J'aime concevoir des applications complètes, rapides et agréables à utiliser, du premier croquis d'interface jusqu'au déploiement final.
+                </p>
+            </div>
+
+            <!-- Colonne droite : 2 Cartes Néo-brutalistes douces (Formation ISPM + Approche) -->
+            <div id="parcours" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                
+                <!-- Carte Formation ISPM -->
+                <div class="bg-white neo-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3.5 py-1 rounded-full bg-accent neo-border font-mono font-bold text-xs">
+                                FORMATION
+                            </span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2">
+                            Institut Supérieur Polytechnique de Madagascar (ISPM)
+                        </h3>
+                        <p class="text-inkMuted text-sm leading-relaxed">
+                            Parcours académique en ingénierie informatique et génie logiciel : algorithmique avancée, architecture web, développement mobile multiplateforme et administration de bases de données relationnelles et NoSQL.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-mono font-semibold text-ink">
+                        <span>Antananarivo, Madagascar</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-paper neo-border">ISPM</span>
+                    </div>
+                </div>
+
+                <!-- Carte Savoir-faire & Méthodologie -->
+                <div class="bg-accentSoft neo-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3.5 py-1 rounded-full bg-white neo-border font-mono font-bold text-xs">
+                                EXPERTISE
+                            </span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2">
+                            Conception Web &amp; Mobile de bout en bout
+                        </h3>
+                        <p class="text-ink/80 text-sm leading-relaxed">
+                            Création d'interfaces réactives avec <strong class="text-ink">React</strong>, d'applications mobiles fluides sous <strong class="text-ink">React Native </strong>, et d'API sécurisées propulsées par <strong class="text-ink">Node.js</strong> et <strong class="text-ink">CodeIgniter</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-ink/15 flex items-center justify-between text-xs font-mono font-semibold text-ink">
+                        <span>Qualité &amp; Performance</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-accent neo-border">Full-Stack</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION COMPÉTENCES TECHNIQUES (Les 9 langages & bases de données)
+         ===================================================================== -->
+         <section id="competences" class="py-20 sm:py-24 px-5 sm:px-10 border-t border-ink/10">
+            <div class="max-w-7xl mx-auto">
+                <!-- En-tête de section -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1 rounded-full bg-accentSoft neo-border mb-4">
+                            02 / Stack Technique
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                            Langages, Frameworks &amp; <span class="px-3.5 py-0.5 rounded-full bg-accent neo-border inline-block">Outils</span>
+                        </h2>
+                    </div>
+                    <p class="text-inkMuted text-sm max-w-md">
+                        Un ensemble cohérent de technologies modernes pour bâtir des interfaces soignées, des architectures back-end fiables et des outils collaboratifs.
+                    </p>
+                </div>
+        
+                <!-- Grille des compétences -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    
+                    <!-- Colonne 1 : Développement Web Frontend -->
+                    <div class="bg-white neo-card rounded-3xl p-7">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-accent neo-border font-display font-bold text-xs">
+                                Frontend Web
+                            </span>
+                            <span class="font-mono text-xs text-inkMuted">01</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink mb-4">
+                            Interfaces modernes &amp; responsives
+                        </h3>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- HTML -->
+                            <img src="image/logo/html.jpg" alt="HTML" class="w-10 h-10">
+                            <!-- CSS -->
+                            <img src="image/logo/css.jpg" alt="CSS" class="w-10 h-10">
+                            <!-- React -->
+                            <img src="image/logo/react.jpg" alt="React" class="w-10 h-10">
+                            <!-- TypeScript -->
+                            <img src="image/logo/typescript.jpg" alt="TypeScript" class="w-10 h-10">
+                        </div>
+                    </div>
+        
+                    <!-- Colonne 2 : Développement Mobile -->
+                    <div class="bg-white neo-card rounded-3xl p-7">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-mintSoft neo-border font-display font-bold text-xs">
+                                Mobile Cross-Platform
+                            </span>
+                            <span class="font-mono text-xs text-inkMuted">02</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink mb-4">
+                            Applications Android &amp; iOS fluides
+                        </h3>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- React Native -->
+                            <img src="image/logo/react_native.jpg" alt="React Native" class="w-10 h-10">
+                        </div>
+                    </div>
+        
+                    <!-- Colonne 3 : Back-end & Bases de données -->
+                    <div class="bg-white neo-card rounded-3xl p-7">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-ink text-white neo-border font-display font-bold text-xs">
+                                Back-end &amp; Data
+                            </span>
+                            <span class="font-mono text-xs text-inkMuted">03</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink mb-4">
+                            API REST, MVC &amp; persistance
+                        </h3>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- Node.js -->
+                            <img src="image/logo/node.jpg" alt="Node.js" class="w-10 h-10">
+                            <!-- CodeIgniter -->
+                            <img src="image/logo/codeigniter.jpg" alt="CodeIgniter" class="w-10 h-10">
+                            <!-- MongoDB -->
+                            <img src="image/logo/mongodb.jpg" alt="MongoDB" class="w-10 h-10">
+                        </div>
+                    </div>
+        
+                    <!-- Colonne 4 : Outils -->
+                    <div class="bg-white neo-card rounded-3xl p-7">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-peach neo-border font-display font-bold text-xs">
+                                Outils Collaboratifs
+                            </span>
+                            <span class="font-mono text-xs text-inkMuted">04</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-ink mb-4">
+                            Productivité &amp; Collaboration
+                        </h3>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- VS Code -->
+                            <img src="image/logo/vscode.jpg" alt="VS Code" class="w-10 h-10">
+                            <!-- Git -->
+                            <img src="image/logo/git.jpg" alt="Git" class="w-10 h-10">
+                            <!-- GitHub -->
+                            <img src="image/logo/github.jpg" alt="GitHub" class="w-10 h-10">
+                            <!-- notion-->
+                            <img src="image/logo/notion.jpg" alt="notion" class="w-10 h-10">
+                            <!-- postman-->
+                            <img src="image/logo/postman.jpg" alt="Postman" class="w-10 h-10">
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+
+    <!-- =====================================================================
+         5. SECTION PROJETS PHARES (Soatoavina, Extensia, ST Immobilier)
+         ===================================================================== -->
+             <!-- =====================================================================
+         5. SECTION PROJETS PHARES (Soatoavina, Extensia, ST Immobilier)
+         ===================================================================== -->
+    <section id="projets" class="py-20 sm:py-24 px-5 sm:px-10 border-t border-ink/10 bg-accentSoft/40">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- En-tête + Filtres pilules -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest px-3.5 py-1 rounded-full bg-white neo-border mb-4">
+                        03 / Réalisations
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                        Mes <span class="px-4 py-0.5 rounded-full bg-accent neo-border inline-block">Projets</span> Récents
+                    </h2>
+                </div>
+
+                <!-- Boutons de filtre -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all" class="filter-btn neo-pill-btn bg-ink text-white text-xs font-bold px-5 py-2.5 rounded-full">
+                        Tous (3)
+                    </button>
+                    <button type="button" onclick="filterProjects('mobile')" data-filter="mobile" class="filter-btn neo-pill-btn bg-white text-ink text-xs font-bold px-5 py-2.5 rounded-full">
+                        Mobile (React Native)
+                    </button>
+                    <button type="button" onclick="filterProjects('web')" data-filter="web" class="filter-btn neo-pill-btn bg-white text-ink text-xs font-bold px-5 py-2.5 rounded-full">
+                        Web (React)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille des 3 Projets (injectée par script.js) -->
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Injecté dynamiquement en JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION CONTACT (réseaux sociaux)
+         ===================================================================== -->
+         <section id="contact" class="relative overflow-hidden py-14 sm:py-16 px-5 sm:px-8 border-t border-ink/10 bg-accentSoft/40">
+
+            <!-- Décor : grilles géométriques + trois petits cercles (comme dans le hero) -->
+            <div class="hidden sm:block absolute -top-6 right-4 w-40 h-40 geo-grid-pattern opacity-70 pointer-events-none"></div>
+            <div class="hidden sm:block absolute -bottom-6 left-4 w-40 h-40 geo-grid-pattern opacity-70 pointer-events-none"></div>
+            <div class="hidden md:flex absolute top-8 left-8 items-center gap-1.5 pointer-events-none">
+                <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+                <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+                <span class="w-2 h-2 rounded-full border border-ink bg-white"></span>
+            </div>
+        
+            <div class="relative max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center text-center md:text-left">
+        
+                <!-- Colonne gauche : texte -->
+                <div class="space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white neo-border font-mono font-bold text-xs">
+                        04 / CONTACT
+                    </span>
+        
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-ink">
+                        Restons <span class="px-3.5 py-0.5 rounded-full bg-accent neo-border inline-block">connectés</span>
+                    </h2>
+        
+                    <p class="text-inkMuted text-sm sm:text-base leading-relaxed max-w-md mx-auto md:mx-0">
+                        Un projet, une idée ou simplement envie d'échanger ? Un message suffit, je serai ravie d'en discuter avec vous.
+                    </p>
+        
+                    <!-- Pastille de disponibilité -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white neo-border font-mono text-[11px] font-semibold text-ink">
+                        Disponible pour projets &amp; collaborations
+                    </div>
+        
+                    <p class="font-mono text-xs text-inkMuted">
+                        📍 Antananarivo, Madagascar
+                    </p>
+                </div>
+        
+                <!-- Colonne droite : réseaux -->
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+        
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/cest.larra" target="_blank" rel="noopener noreferrer"
+                           class="neo-pill-btn bg-white text-ink text-xs font-bold px-4 py-3 rounded-full inline-flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24h11.495v-9.294H9.691v-3.622h3.129V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24h-1.918c-1.504 0-1.796.715-1.796 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116c.729 0 1.325-.597 1.325-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+                            </svg>
+                            <span>Facebook</span>
+                        </a>
+        
+                        <!-- GitHub -->
+                        <a href="https://github.com/LarraRkt" target="_blank" rel="noopener noreferrer"
+                           class="neo-pill-btn bg-ink text-white text-xs font-bold px-4 py-3 rounded-full inline-flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.724-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.744.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.467-2.381 1.235-3.221-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.005-.404 1.021.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.241 2.873.118 3.176.77.84 1.233 1.911 1.233 3.221 0 4.61-2.803 5.623-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.218.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+        
+                        <!-- LinkedIn -->
+                        <a href="https://linkedin.com/in/larissa-rakotoharimalala-73584837b" target="_blank" rel="noopener noreferrer"
+                           class="neo-pill-btn bg-primary text-white text-xs font-bold px-4 py-3 rounded-full inline-flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.23 0H1.77C.792 0 0 .774 0 1.73v20.54C0 23.226.792 24 1.77 24h20.46c.978 0 1.77-.774 1.77-1.73V1.73C24 .774 23.208 0 22.23 0zM7.12 20.452H3.56V9h3.56v11.452zM5.34 7.433c-1.14 0-2.06-.93-2.06-2.08 0-1.15.92-2.08 2.06-2.08 1.14 0 2.06.93 2.06 2.08 0 1.15-.92 2.08-2.06 2.08zM20.452 20.452h-3.56v-5.604c0-1.337-.027-3.06-1.865-3.06-1.865 0-2.15 1.46-2.15 2.967v5.697h-3.56V9h3.42v1.56h.05c.477-.9 1.637-1.845 3.37-1.845 3.605 0 4.27 2.37 4.27 5.457v6.28z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+        
+                        <!-- E-mail -->
+                        <a href="mailto:larrarak270@gmail.com"
+                           class="neo-pill-btn bg-accent text-ink text-xs font-bold px-4 py-3 rounded-full inline-flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12.713l11.985-8.713H.015L12 12.713zm0 2.574L.015 6v12h23.97V6L12 15.287z"/>
+                            </svg>
+                            <span>E-mail</span>
+                        </a>
+                    </div>
+        
+                    <p class="font-mono text-xs text-inkMuted text-center md:text-left">
+                        ✉ larrarak270@gmail.com
+                    </p>
+                </div>
+        
+            </div>
+        </section>
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-ink/10 py-8 px-5 sm:px-10 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
+            <div class="flex items-center gap-2 font-display font-bold text-ink">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent border border-ink"></span>
+                <span>RAKOTOHARIMALALA Fanirisoa Larissa</span>
+            </div>
+            <p class="font-mono text-center">
+                Développeuse Web &amp; Mobile • ISPM Madagascar • © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODALE DÉTAILS DES PROJETS (Soatoavina, Extensia, ST Immobilier)
+         ===================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="relative w-full max-w-5xl">
+
+            <!-- Bouton fermer (toujours visible) -->
+            <button type="button" onclick="closeProjectModal()" aria-label="Fermer" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full neo-border bg-white hover:bg-accent font-bold text-sm text-ink flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <div class="bg-white neo-border rounded-[32px] max-h-[92vh] overflow-y-auto shadow-[8px_8px_0px_#11172A]">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+
+                    <!-- COLONNE GAUCHE : explication du projet -->
+                    <div class="order-2 lg:order-1 p-6 sm:p-8 space-y-5">
+                        <div>
+                            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-accent neo-border font-mono font-bold text-[11px] text-ink mb-2">
+                                MOBILE
+                            </span>
+                            <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+                                Nom du projet
+                            </h3>
+                        </div>
+
+                        <p id="modal-description" class="text-inkMuted text-sm leading-relaxed"></p>
+
+                        <div>
+                            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-ink mb-2.5">
+                                Points clés &amp; fonctionnalités
+                            </h4>
+                            <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm text-ink/90"></ul>
+                        </div>
+
+                        <div id="modal-techs" class="flex flex-wrap gap-2 pt-1"></div>
+
+                        <div class="pt-5 border-t border-ink/10 flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="closeProjectModal()" class="neo-pill-btn bg-white text-ink text-xs font-bold px-5 py-2.5 rounded-full">
+                                Fermer
+                            </button>
+                            <a href="#contact" onclick="closeProjectModal()" class="neo-pill-btn bg-primary text-white text-xs font-bold px-6 py-2.5 rounded-full inline-flex items-center gap-2">
+                                <span>Me contacter</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- COLONNE DROITE : captures d'écran défilantes -->
+                    <div class="order-1 lg:order-2 bg-accentSoft border-b-[1.5px] lg:border-b-0 lg:border-l-[1.5px] border-ink p-5 sm:p-6 flex flex-col justify-center gap-4">
+                        <div id="carousel-viewport" class="relative w-full aspect-[4/3] overflow-hidden neo-border rounded-2xl bg-white">
+                            <div id="carousel-track" class="flex h-full transition-transform duration-500 ease-out"></div>
+
+                            <button type="button" id="carousel-prev" onclick="prevSlide()" aria-label="Capture précédente" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-accent neo-border font-bold text-ink flex items-center justify-center hover:scale-110 transition-transform">
+                                ←
+                            </button>
+                            <button type="button" id="carousel-next" onclick="nextSlide()" aria-label="Capture suivante" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-accent neo-border font-bold text-ink flex items-center justify-center hover:scale-110 transition-transform">
+                                →
+                            </button>
+                            <span id="carousel-counter" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white neo-border font-mono font-bold text-[10px] text-ink"></span>
+                        </div>
+                        <div id="carousel-dots" class="flex justify-center gap-2"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
